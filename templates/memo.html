@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge %}{% block content %}
+{% macro fields(x, uname, today) %}
+<label>Kepada (To)<input name="kepada" value="{{ x.kepada if x else 'Engineering' }}" required></label>
+<label>Dari (From)<input name="dari" value="{{ x.dari if x else uname }}" required></label>
+<label>Tanggal (Date)<input type="date" name="tanggal" value="{{ x.tanggal if x else today }}" required></label>
+<label>Prioritas<select name="prioritas">{% for p in ['Low','Medium','High'] %}<option {{ 'selected' if (x.prioritas if x else 'Medium')==p }}>{{ p }}</option>{% endfor %}</select></label>
+<label style="grid-column:1/-1">Perihal (Subject)<input name="judul" value="{{ x.judul if x else '' }}" required></label>
+<label style="grid-column:1/-1">Isi memo<textarea name="isi" rows="4" required>{{ x.isi if x else '' }}</textarea></label>
+{% endmacro %}
+{% if can_add %}<div class="card"><h3>Buat Internal Memo</h3><form method="post" class="frm"><input type="hidden" name="act" value="add">
+{{ fields(none, u.username, today) }}<button class="btn" style="margin-bottom:12px">Kirim memo</button></form></div>{% endif %}
+<div class="grid2">
+{% for x in r %}<div class="card"><div class="mtop"><h3 style="margin:0">Internal Memo</h3><div>{{ badge(x.prioritas) }} {{ badge(x.status) }}</div></div>
+<div class="mhead"><span>Kepada</span><b>: {{ x.kepada or 'Engineering' }}</b><span>Dari</span><b>: {{ x.dari or x.username }}</b>
+<span>Tanggal</span><b>: {{ x.tanggal }}</b><span>Perihal</span><b>: {{ x.judul }}</b></div>
+<div class="mbody">{{ x.isi }}</div>
+{% if x.catatan_eng %}<div class="mnote"><b>Catatan Engineering:</b> {{ x.catatan_eng }}</div>{% endif %}
+{% if u.is_leader or x.user_id==u.id %}<details><summary class="btn sm">Edit memo</summary>
+<form method="post" class="frm"><input type="hidden" name="act" value="upd"><input type="hidden" name="id" value="{{ x.id }}">
+{{ fields(x, u.username, today) }}
+{% if u.is_leader %}<label>Status<select name="status">{% for s in ['Baru','Diproses','Selesai'] %}<option {{ 'selected' if s==x.status }}>{{ s }}</option>{% endfor %}</select></label>
+<label>Catatan engineering<input name="catatan" value="{{ x.catatan_eng or '' }}"></label>{% endif %}
+<button class="btn sm" style="margin-bottom:12px">Simpan perubahan</button></form></details>{% endif %}</div>
+{% else %}<div class="card mut">Belum ada memo.</div>{% endfor %}</div>{% endblock %}

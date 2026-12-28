@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge, thumb %}{% block content %}
+<div class="card"><h3>Laporan Kerusakan Tooling</h3><form method="post" enctype="multipart/form-data" class="frm"><input type="hidden" name="act" value="add">
+<label>Tanggal<input type="date" name="tanggal" value="{{ today }}" required></label>
+<label>Nama tooling<input name="nama_tooling" required></label><label>Mesin<input name="mesin"></label>
+<label>Foto kerusakan<input type="file" name="foto" accept="image/*"></label>
+<label style="grid-column:1/-1">Deskripsi kerusakan<textarea name="deskripsi" rows="2"></textarea></label>
+<button class="btn" style="margin-bottom:12px">Kirim laporan</button></form></div>
+<div class="card"><table><tr><th>Tanggal</th><th>Tooling / Mesin</th><th>Deskripsi</th><th>Sebelum</th><th>Sesudah</th><th>Status</th>{% if u.role=='engineering' %}<th>Update</th>{% endif %}</tr>
+{% for x in r %}<tr><td>{{ x.tanggal }}</td><td><b>{{ x.nama_tooling }}</b><br><small class="mut">{{ x.mesin }} · {{ x.nama }}</small></td><td>{{ x.deskripsi }}</td>
+<td>{{ thumb(x.foto_sebelum) }}</td><td>{% if x.foto_sesudah %}{{ thumb(x.foto_sesudah) }}{% else %}<span class="mut">Belum ada</span>{% endif %}</td>
+<td>{{ badge(x.status) }}</td>
+{% if u.role=='engineering' %}<td><form method="post" enctype="multipart/form-data"><input type="hidden" name="act" value="fix"><input type="hidden" name="id" value="{{ x.id }}">
+<select name="status"><option>Belum Diperbaiki</option><option {{ 'selected' if x.status=='Sudah Diperbaiki' }}>Sudah Diperbaiki</option></select>
+<input type="file" name="foto" accept="image/*"><button class="btn sm">Simpan</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="7" class="mut">Belum ada laporan.</td></tr>{% endfor %}</table></div>{% endblock %}

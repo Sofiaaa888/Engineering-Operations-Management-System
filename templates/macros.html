@@ -1,0 +1,2 @@
+{% macro badge(t) %}<span class="b {{ {'Belum Diperbaiki':'red','Sudah Diperbaiki':'ok','Open':'warn','Submitted':'ok','Baru':'warn','Diproses':'blue','Selesai':'ok','High':'red','Medium':'warn','Low':'ok'}.get(t,'') }}">{{ t }}</span>{% endmacro %}
+{% macro thumb(f) %}{% if f %}<a href="{{ url_for('static', filename='uploads/' ~ f) }}" target="_blank"><img class="thumb" src="{{ url_for('static', filename='uploads/' ~ f) }}"></a>{% else %}-{% endif %}{% endmacro %}

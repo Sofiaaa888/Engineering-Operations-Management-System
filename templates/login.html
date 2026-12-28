@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masuk | EOMS</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="center bg-sanoh"><div class="orb o1"></div><div class="orb o2"></div>
+<form method="post" class="card login">
+<img src="{{ url_for('static', filename='sanoh-logo.png') }}" alt="Sanoh" class="brand">
+<div class="logo" style="margin-bottom:14px"><small>Engineering Operations Management System</small></div>
+<h2>Selamat datang</h2><p class="mut" style="margin-bottom:18px">Masuk dengan akun yang diberikan admin PT Sanoh Indonesia.</p>
+{% if err %}<p class="err">{{ err }}</p>{% endif %}
+<label>Username<input name="username" required autofocus autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="btn" style="width:100%;margin-top:6px">Masuk</button></form></body></html>

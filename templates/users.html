@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block content %}
+<div class="card"><h3>Tambah User</h3><form method="post" class="frm"><input type="hidden" name="act" value="add">
+<label>Username<input name="username" required></label>
+<label>Password<input name="password" type="password" required minlength="6"></label>
+<label>Role<select name="role"><option value="produksi">Produksi</option><option value="engineering">Engineering</option><option value="admin">Admin</option></select></label>
+<label><input type="checkbox" name="leader" value="1" style="width:auto"> Leader (khusus Engineering)</label>
+<button class="btn" style="margin-bottom:12px">Tambah user</button></form></div>
+<div class="card"><h3>Daftar User</h3><table><tr><th>Username</th><th>Role</th><th>Leader</th><th>Password baru</th><th></th></tr>
+{% for x in r %}{% set f='f' ~ x.id %}<tr><td><form id="{{ f }}" method="post"><input type="hidden" name="id" value="{{ x.id }}"></form>
+<b>{{ x.username }}</b></td>
+<td><select form="{{ f }}" name="role" {{ 'disabled' if x.id==u.id }}>{% for o in ['produksi','engineering','admin'] %}<option value="{{ o }}" {{ 'selected' if o==x.role }}>{{ o|capitalize }}</option>{% endfor %}</select></td>
+<td><input form="{{ f }}" type="checkbox" name="leader" value="1" style="width:auto" {{ 'checked' if x.is_leader }}></td>
+<td><input form="{{ f }}" type="password" name="password" placeholder="Kosongkan jika tetap"></td>
+<td style="white-space:nowrap"><button form="{{ f }}" name="act" value="upd" class="btn sm">Simpan</button>
+{% if x.id!=u.id %}<button form="{{ f }}" name="act" value="del" class="btn sm danger" onclick="return confirm('Hapus user ini?')">Hapus</button>{% endif %}</td></tr>{% endfor %}</table></div>{% endblock %}

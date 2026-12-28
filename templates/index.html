@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% from 'macros.html' import badge %}{% block content %}
+<div class="stats">{% for c in cards %}<div class="stat {{ c[0] }}">{{ c[1] }}<b>{{ c[2] }}</b><small>{{ c[3] }}</small></div>{% endfor %}</div>
+<div class="grid"><div>
+ <div class="card"><h3>{{ ltitle }}</h3><table><tr><th>Pekerjaan</th><th>{{ th }}</th><th>Tanggal</th><th>Status</th></tr>
+ {% for l in lst %}<tr><td>{{ l.a }}</td><td>{{ l.n }}</td><td>{{ l.d }}</td><td>{{ badge(l.s) }}</td></tr>
+ {% else %}<tr><td colspan="4" class="mut">Belum ada data.</td></tr>{% endfor %}</table></div>
+ <div class="grid2"><div class="card"><h3>{{ ctitle }}</h3><canvas id="c1" height="170"></canvas></div>
+ <div class="card"><h3>Status Tooling</h3><canvas id="c2" height="170"></canvas></div></div></div>
+<div>
+ <div class="card"><h3 id="mn"></h3><div class="cal" id="cal"></div></div>
+ <div class="card"><h3>Progress</h3><p class="mut">{{ done }} dari {{ tot }} selesai · <b>{{ pct }}%</b></p><div class="bar"><i style="width:{{ pct }}%"></i></div></div>
+ <div class="card"><h3>Memo Terbaru</h3>{% for m in memos %}<div class="li"><span>{{ m.judul }}</span>{{ badge(m.prioritas) }}</div>{% else %}<p class="mut">Belum ada memo.</p>{% endfor %}</div>
+</div></div>
+<script>
+new Chart(document.getElementById('c1'),{type:'line',data:{labels:{{ labels|tojson }},datasets:[{data:{{ vals|tojson }},borderColor:'#0f766e',backgroundColor:'#14b8a633',fill:true,tension:.4}]},options:{plugins:{legend:{display:false}}}});
+new Chart(document.getElementById('c2'),{type:'doughnut',data:{labels:['Belum','Sudah'],datasets:[{data:{{ tl|tojson }},backgroundColor:['#f4a3ad','#14b8a6']}]}});
+const n=new Date(),y=n.getFullYear(),m=n.getMonth();document.getElementById('mn').textContent=n.toLocaleString('id-ID',{month:'long',year:'numeric'});
+let h=['S','S','R','K','J','S','M'].map(x=>`<div class=h>${x}</div>`).join('');
+const f=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate();
+for(let i=0;i<f;i++)h+='<div></div>';for(let d=1;d<=dim;d++)h+=`<div class="${d==n.getDate()?'t':''}">${d}</div>`;document.getElementById('cal').innerHTML=h;
+</script>{% endblock %}

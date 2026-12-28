@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} | Engineering Operations Management System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head><body>
+{% macro item(ep,label,icon,n=0) %}<a href="{{ url_for(ep) }}" class="{{ 'on' if request.endpoint==ep }}"><span>{{ icon }}</span>{{ label }}<em class="nb" data-ep="{{ ep }}" {{ 'hidden' if not n }}>{{ '99+' if n>99 else n }}</em></a>{% endmacro %}
+<div class="app"><aside><div class="logo"><img src="{{ url_for('static', filename='sanoh-logo.png') }}" alt="Sanoh" class="side-brand"><small>Engineering Operations<br>Management System</small></div><nav>
+{% if u.role=='admin' %}{{ item('users','Kelola User','👥') }}
+{% else %}{{ item('index','Dashboard','▦') }}{{ item('tooling','Support Produksi','🛠',badges.get('tooling',0)) }}{{ item('memo','Internal Memo','✉',badges.get('memo',0)) }}
+{% if u.role=='engineering' %}{{ item('workorder','Work Order','☰',badges.get('workorder',0)) }}{{ item('report','Report','▤',badges.get('report',0)) }}{% endif %}{% endif %}
+</nav><a class="out" href="{{ url_for('logout') }}">Keluar</a></aside>
+<main><div class="top"><div><h1>{{ title }}</h1><p class="mut">Halo, {{ u.nama }} · {% if u.role=='admin' %}Administrator{% elif u.role=='engineering' %}{{ 'Engineering Leader' if u.is_leader else 'Engineering' }}{% else %}Produksi{% endif %}</p></div>
+<div class="avatar">{{ u.nama[0]|upper }}</div></div>
+{% with m=get_flashed_messages() %}{% if m %}<div class="card note">{{ m[0] }}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main></div>
+<script>
+if(document.querySelector('.nb')){setInterval(()=>fetch('/api/badges').then(r=>r.json()).then(b=>document.querySelectorAll('.nb').forEach(e=>{const n=b[e.dataset.ep]||0;e.textContent=n>99?'99+':n;e.hidden=!n})).catch(()=>{}),20000)}
+</script></body></html>
